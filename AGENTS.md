@@ -19,7 +19,7 @@
 
 - Keep code, comments, log and error text, `compileError` messages, build step descriptions, benchmark labels, and test names in English.
 - Non-ASCII text is allowed when it is deliberate test data, such as UTF-8 alphabets and names.
-- The user-facing `README.md` is Chinese; keep its API examples consistent with the code.
+- Keep `README.md` in English and keep its API examples consistent with the code.
 - Comments describe current behavior, constraints, and the reason for them. Do not add milestones, progress logs, historical results, or future plans.
 - A regression test may include one sentence explaining the incorrect behavior it prevents.
 

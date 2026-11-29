@@ -1,9 +1,9 @@
-# Zig 构建产物与缓存
+# Zig build artifacts and cache
 .zig-cache/
 zig-cache/
 zig-out/
 
-# 编译链接产物
+# Compiled and linked artifacts
 *.o
 *.obj
 *.a
@@ -15,18 +15,18 @@ zig-out/
 *.pdb
 *.ilk
 
-# 性能分析与覆盖率文件
+# Profiling and coverage files
 *.profraw
 *.profdata
 coverage/
 
-# 编辑器与 IDE
+# Editors and IDEs
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# 操作系统临时文件
+# OS temporary files
 .DS_Store
 Thumbs.db
