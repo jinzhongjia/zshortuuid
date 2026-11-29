@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Format (Zig 0.17.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: "0.17.1"
+      - name: Check formatting
+        run: zig fmt --check build.zig build.zig.zon src tests tools
+
+  test:
+    name: Test (Zig ${{ matrix.zig-version }}, ${{ matrix.optimize }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        zig-version: ["0.17.0", "0.17.1"]
+        optimize: [Debug, ReleaseSafe, ReleaseFast]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ matrix.zig-version }}
+          cache-key: ${{ matrix.zig-version }}-${{ matrix.optimize }}
+      - name: Run tests
+        run: zig build test -Doptimize=${{ matrix.optimize }}
+      - name: Run benchmarks
+        if: matrix.optimize == 'ReleaseFast'
+        run: zig build bench -Doptimize=ReleaseFast
